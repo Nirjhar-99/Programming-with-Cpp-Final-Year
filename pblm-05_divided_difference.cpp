@@ -53,7 +53,7 @@ int main()
 		 cout<<"\n";
 		 k--;  
 	}
-     double  xn, sum , tt = 1.0;
+     double  xn, sum , temp = 1.0;
 	 
 	 cout<<"\nEnter the value of x at which the value of y to be calculate\n";
 	 cin>>xn;
@@ -62,8 +62,8 @@ int main()
 	 
 	 for (j = 1; j < n; j++)
 	  {
-	  	tt = tt * (xn-x[j-1]);
-	  	sum = sum + tt * y[0][j];
+	  	temp = temp * (xn-x[j-1]);
+	  	sum = sum + temp * y[0][j];
 	  }
 	  
 	  cout<<"\nThe value of y at x = "<<xn<<" is : "<<sum<<endl;

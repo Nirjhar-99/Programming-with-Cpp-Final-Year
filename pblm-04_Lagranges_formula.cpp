@@ -36,7 +36,7 @@ int main()
 		for(i = 0; i < n; i++)
 		{
 			if(i == j)
-			 continue;
+			 continue;    // Skip the current iteration and proceed to the next iteration
 			
 			else
 			temp = temp * (xn - x[i]) / (x[j] - x[i]); 

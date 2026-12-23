@@ -85,10 +85,10 @@ for(i = 0; i < n; i++)
     for(j = 0; j < n; j++)
     {
         if(i != j)
-            sum += abs(a[i][j]);
+            sum += fabs(a[i][j]);
     }
 
-    if(abs(a[i][i]) <=  sum)
+    if(fabs(a[i][i]) <=  sum)
     {
         check = false;
         break;
@@ -127,7 +127,7 @@ if(!check)
 
         x[i] = x[i] / a[i][i];
 
-        if(abs(x[i] - x1[i]) <= eps)
+        if(fabs(x[i] - x1[i]) <= eps)
             flag++;
     }
     count++;

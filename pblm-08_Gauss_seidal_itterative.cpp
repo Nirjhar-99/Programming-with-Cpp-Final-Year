@@ -107,29 +107,31 @@ if(!check)
 	cout<<"\nEnter the accuracy up to which you want the solution\n";
 	cin>>eps;
 	   		   	  
-   do
- 	 {
- 	 	flag = 0 ; 	
- 	 	for(i = 0;i< n; i++)
- 	 	{
- 	 		x1[i] = x[i];
- 	 		x[i] = a[i][n];
- 	 		
- 	 		for ( j = 0; j < n; j++)
- 	 		{
- 	 			if(i != j)
- 	 			x[i] = x[i] - a[i][j] * x1[j] ;
- 	 			
-			  }
-			  
-			  x[i] = x[i] / a[i][i];
-			  
-			  if(abs(x[i]-x1[i]) <= eps)
-			  flag++;	  
-		  }	  
-		  count++;	
- 	 	
-	 }while(flag < n && count < maxIter);
+    do
+{
+    flag = 0;
+    
+    for(i = 0; i < n; i++)
+        x1[i] = x[i];
+
+    for(i = 0; i < n; i++)
+    {
+        x[i] = a[i][n];
+
+        for(j = 0; j < n; j++)
+        {
+            if(i != j)
+                x[i] = x[i] - a[i][j] * x[j];
+        }
+
+        x[i] = x[i] / a[i][i];
+
+        if(abs(x[i] - x1[i]) <= eps)
+            flag++;
+    }
+    count++;
+
+  }while(flag < n && count < maxIter);
 	  
   if(flag == n)
 {

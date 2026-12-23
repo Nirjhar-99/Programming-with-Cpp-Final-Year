@@ -8,7 +8,7 @@ using namespace std;
  	cout.precision(6);
  	cout.setf(ios::fixed);
  	
- 	int i, j, k, n, count=0, flag=0, maxIter = 50;
+ 	int i, j, k, n, count=0, flag=0, maxIter = 100;
  	cout<<"\nEnter the number of equations\n";
  	cin>> n ;
  	
@@ -70,7 +70,7 @@ for (i = 0; i < n; i++)
     if (fabs(a[i][i]) < 1e-12)
     {
         cout << "\nError: Zero diagonal element found.\n";
-        cout << "Jacobi method cannot be applied directly.\n";
+        cout << "Gauss seidal method cannot be applied directly.\n";
         return 0;
     }
 }
@@ -84,10 +84,10 @@ for(i = 0; i < n; i++)
     for(j = 0; j < n; j++)
     {
         if(i != j)
-            sum += abs(a[i][j]);
+            sum += fabs(a[i][j]);
     }
 
-    if(abs(a[i][i]) <= sum)
+    if(fabs(a[i][i]) <= sum)
     {
         check = false;
         break;
@@ -126,7 +126,7 @@ if(!check)
 
         x[i] = x[i] / a[i][i];
 
-        if(abs(x[i] - x1[i]) <= eps)
+        if(fabs(x[i] - x1[i]) <= eps)
             flag++;
     }
     count++;

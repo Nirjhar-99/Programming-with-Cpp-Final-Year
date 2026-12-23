@@ -1,111 +1,137 @@
-//  A.T.M Ikram uddin Nirjhar, ID:2210428148
-
-/*Program to solve a system of ?? linear equations by using Gauss’s 
-Elimination method.*/
-
-#include<iostream>
-#include<iomanip>
-#include<cmath>
+#include <iostream>
+#include <iomanip>
+#include <cmath>
 using namespace std;
 
 int main()
+{
+    cout << fixed << setprecision(3);
 
-   {
-   	cout.precision(4);
-    cout.setf(ios::fixed);
-    
-    int n, i, j, k,sl; 
-    m:cout << "\nEnter the no. of equations\n";
+    int n, i, j, k, pivot_row;
+
+    cout << "Enter the number of equations: ";
     cin >> n;
-    float a[n][n+1], x[n];
-    
-    cout << "\nEnter the elements of the augmented-matrix row-wise:\n";
-    for (i =0 ; i < n; i++)
+
+    double a[n][n+1] ,x[n];
+
+    cout << "\nEnter the elements of the augmented matrix row-wise:\n";
+
+    for (i = 0; i < n; i++)
+    {
         for (j = 0; j <= n; j++)
+        {
             cin >> a[i][j];
-    
+        }
+    }
 
+    // Partial Pivoting and Forward Elimination
+    for (i = 0; i < n; i++)
+    {
+        pivot_row = i;
 
-  //pivotaization
-    for (i = 0; i < n; i++) {
-        for (k = i+1; k < n; k++) {
-            if (abs(a[i][i]) < abs(a[k][i])) {
-                for (j = 0; j < n+1; j++) {
-                    double temp = a[i][j];
-                    a[i][j] = a[k][j];
-                    a[k][j] = temp;
+        for (k = i + 1; k < n; k++)
+        {
+            if (fabs(a[k][i]) > fabs(a[pivot_row][i]))
+                pivot_row = k;
+        }
+
+        // Row Interchange
+        if (pivot_row != i)
+        {
+            for (j = 0; j <= n; j++)
+            {
+                double temp = a[i][j];
+                a[i][j] = a[pivot_row][j];
+                a[pivot_row][j] = temp;
+            }
+        }
+
+        // Forward Elimination
+        if (fabs(a[i][i]) >= 1e-12)
+        {
+            for (k = i + 1; k < n; k++)
+            {
+                double r = a[k][i] / a[i][i];
+
+                for (j = i; j <= n; j++)
+                {
+                    a[k][j] = a[k][j] - r * a[i][j];
                 }
             }
         }
     }
-    
-    cout << "\nThe matrix after Pivotisation is:\n";
-    for (i = 0; i < n; i++) {
-        for (j = 0; j < n+1; j++){
-		
-             if (j == n)
-			 cout<<"|";
-           
-            cout << setw(10)<<a[i][j];
-        }
-        cout <<endl;
-    }
-    
-   // elementory operation
-    for (i = 0; i < n-1; i++) {
-        for (j = i+1; j < n; j++) {
-            double t = a[j][i] / a[i][i];
-            for (k = 0; k < n+1; k++)
-                a[j][k] = a[j][k] - t*a[i][k];
-        }
-    }
-    
-    cout << "\n\nThe matrix after gauss-elimination is as follows:\n";
-    for (i = 0; i < n; i++) {
-        for (j = 0; j < n+1; j++){
-		
-            if (j == n)
-            cout<<"|";
-            
-            cout << setw(10)<<a[i][j];
-        }
-        cout << "\n";
-    }
-    
 
-    for (i = n-1; i >= 0; i--) {
-        if(a[i][i] == 0) 
-		{
-			if (a[i][n] == 0) // coloumn matrix (jeta n number coloumn e thake augmented matrix er)
-			 {
-            cout << "\nThe system has infinitely many solutions (Dependent system).\n";
-             goto s;
-        }              
-		 else
-		 {
-            cout << "\nThe system is inconsistent (No solution).\n";
-    
-              goto s;
+    // Checking for inconsistent and dependent systems
+    int flag = 0;
+
+    for (i = 0; i < n; i++)
+    {
+        bool zeroRow = true;
+
+        for (j = 0; j < n; j++)
+        {
+            if (fabs(a[i][j]) >= 1e-12)
+            {
+                zeroRow = false;
+                break;
+            }
         }
-   }
-        else {
-            x[i] = a[i][n]; 
-            
-            for (j = i+1; j < n; j++)
-             x[i] = x[i] - a[i][j] * x[j];
-                    
-            x[i] = x[i] / a[i][i];
+
+        if (zeroRow)
+        {
+            if (fabs(a[i][n]) >= 1e-12)
+            {
+                cout << "\nThe system is inconsistent (No solution).\n";
+                return 0;
+            }
+            else
+            {
+                flag = 1;
+            }
         }
     }
-    
-    cout << "\nThe values of the variables are as follows:\n";
+
+    if (flag == 1)
+    {
+        cout << "\nThe system has infinitely many solutions.\n";
+        return 0;
+    }
+
+    // Display the matrix after Gauss Elimination
+    cout << "\nThe matrix after Gauss Elimination:\n";
+
     for (i = 0; i < n; i++)
-        cout << x[i] << endl;
-        
-        s:cout << "\nDo you want to solve another system of equation?"<<endl;
-        cout<<"If you want enter 1,otherwise enter 0"<<endl;
-        cin >> sl;
-      
-      if(sl == 1)
-       goto m;
+    {
+        for (j = 0; j <= n; j++)
+        {
+            if (j == n)
+                cout << " | ";
+
+            cout << setw(10) << a[i][j];
+        }
+        cout << endl;
+    }
+
+    // Back Substitution
+    for (i = n - 1; i >= 0; i--)
+    {
+        x[i] = a[i][n];
+
+        for (j = i + 1; j < n; j++)
+        {
+            x[i] = x[i] - a[i][j] * x[j];
+        }
+
+        x[i] = x[i] / a[i][i];
+    }
+
+    // Display the solution
+    cout << "\nThe values of the variables are:\n";
+
+    for (i = 0; i < n; i++)
+    {
+        cout << "x[" << i + 1 << "] = " << x[i] << endl;
+    }
+
+    return 0;
 }

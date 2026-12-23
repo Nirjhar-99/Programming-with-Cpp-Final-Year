@@ -43,19 +43,28 @@ using namespace std;
 			  } 
 			  
 		// Let's pivotize the matrix
-		
-	  for (i = 0; i < n; i++) {
-        for (k = i+1; k < n; k++) {
-            if (abs(a[i][i]) < abs(a[k][i])) {
-                for (j = 0; j < n+1; j++) {
-                    temp = a[i][j];
-                    a[i][j] = a[k][j];
-                    a[k][j] = temp;
-                }
-            }
+
+for (i = 0; i < n; i++)
+{
+  int  pivot_row = i;
+
+    for (k = i + 1; k < n; k++)
+    {
+        if (fabs(a[k][i]) > fabs(a[pivot_row][i]))
+            pivot_row = k;
+    }
+
+    // Row Interchange
+    if (pivot_row != i)
+    {
+        for (j = 0; j <= n; j++)
+        {
+            double temp = a[i][j];
+            a[i][j] = a[pivot_row][j];
+            a[pivot_row][j] = temp;
         }
     }
-    
+}
     
 for (i = 0; i < n; i++)
 {
@@ -98,17 +107,10 @@ if(!check)
 	   
 	cout<<"\nEnter the accuracy up to which you want the solution\n";
 	cin>>eps;
-	
-	cout<<"Iteration"<<setw(10) ;
-	
-	for (i = 0; i < n; i++)
-	 cout<<"x"<<i<<setw(18);
-	 cout<<"\n---------------------------------------------------------------\n";
 	   		   	  
 	  do
 {
     flag = 0;
-    cout<<"\n"<<count+1<<"."<<setw(16);
     
     for(i = 0; i < n; i++)
         x1[i] = x[i];
@@ -127,11 +129,7 @@ if(!check)
 
         if(abs(x[i] - x1[i]) <= eps)
             flag++;
-
-        cout<<x[i]<<setw(18);
     }
-
-    cout<<"\n";
     count++;
 
   }while(flag < n && count < maxIter);

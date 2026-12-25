@@ -38,21 +38,17 @@ int main()
 	 for(i = 1; i < n; i++)
 	  cout<<"d"<<i<<"y"<<setw(10);
 	cout<<"\n-----------------------------------------------------------\n";
-	 k = n; // number of element in each coloumn
-	 
-	 for(i = 0; i < n; i++)
-	 {
-	   cout<<x[i]<<setw(10);
-	   
-	   for(j = 0; j < k; j++)
-	   {
-	   	 cout<<y[i][j];
-	   	 cout<<setw(10);
-		   }
-		   
-		 cout<<"\n";
-		 k--;  	
-	 } 
+	for(i = 0; i < n; i++)
+  {
+    cout << setw(10) << x[i];
+
+    for(j = 0; j < n-i; j++)
+    {
+        cout << setw(15) << y[i][j];
+    }
+
+    cout << "\n";
+   }
 	 
 	 double h, xn, p, sum , temp = 1.0;
 	 
@@ -84,9 +80,15 @@ int main()
 	cout << "\nEnter the exact value : \n";
     cin >> exact;
 
+   if(exact != 0)
+{
     error = fabs((exact - sum) / exact) * 100;
-
     cout << "\nPercentage Error = " << error << "%" << endl;
+}
+else
+{
+    cout << "\nExact value is zero. Cannot calculate the percentage error.";
+}
     }
 	  	return 0;
 	  }

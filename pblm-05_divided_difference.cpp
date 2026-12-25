@@ -38,21 +38,18 @@ int main()
 	 for(i = 1; i < n; i++)
 	  cout<<"d"<<i<<"y"<<setw(10);
 	cout<<"\n-----------------------------------------------------------\n";
-	 k = n; // number of element in each coloumn
-	 
-	 for(i = 0; i < n; i++)
-	 {
-	   cout<<x[i]<<setw(10);
-	   
-	   for(j = 0; j < k; j++)
-	   {
-	   	 cout<<y[i][j];
-	   	 cout<<setw(10);
-		   }
-		   
-		 cout<<"\n";
-		 k--;  
-	}
+	for(i = 0; i < n; i++)
+  {
+    cout<< x[i]<<setw(10) ;
+
+    for(j = 0; j < n-i; j++)
+    {
+        cout << y[i][j];
+		cout << setw(10) 
+    }
+
+    cout << "\n";
+   }
      double  xn, sum , temp = 1.0;
 	 
 	 cout<<"\nEnter the value of x at which the value of y to be calculate\n";

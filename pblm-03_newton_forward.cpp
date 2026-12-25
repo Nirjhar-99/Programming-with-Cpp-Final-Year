@@ -40,11 +40,12 @@ int main()
 	cout<<"\n-----------------------------------------------------------\n";
 	for(i = 0; i < n; i++)
   {
-    cout << setw(10) << x[i];
+    cout<< x[i]<<setw(10) ;
 
     for(j = 0; j < n-i; j++)
     {
-        cout << setw(15) << y[i][j];
+        cout << y[i][j];
+		cout << setw(10) 
     }
 
     cout << "\n";

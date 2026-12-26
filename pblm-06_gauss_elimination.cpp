@@ -113,13 +113,13 @@ int main()
     }
 
     // Back Substitution
-    for (i = n - 1; i >= 0; i--)
+    for (i = n - 1; i >= 0; i--)   // for 3 bi 3 matrix, at the last row the index of i=2
     {
         x[i] = a[i][n];
 
-        for (j = i + 1; j < n; j++)
+        for (j = i + 1; j < n; j++)  // if i=2 the x[2] then we need x[1] which is j=i+1 and then we need x[0]
         {
-            x[i] = x[i] - a[i][j] * x[j];
+            x[i] = x[i] - a[i][j] * x[j]; // here x[j] is previously claculated value
         }
 
         x[i] = x[i] / a[i][i];

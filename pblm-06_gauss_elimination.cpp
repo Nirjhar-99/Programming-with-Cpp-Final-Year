@@ -36,7 +36,7 @@ int main()
         }
 
         // Row Interchange
-        if (pivot_row != i)
+        if (pivot_row != i)   // it works when new pivot row k is found (if pivot row i then it not works)
         {
             for (j = 0; j <= n; j++)
             {

@@ -10,14 +10,14 @@ int main ()
   	cout.precision(6);
   	cout.setf(ios::fixed);
   	
-  	int i,j,k,n,m,p;
+  int i,j,k,n,m,p,pivot_row;
   	
   	cout<<"\nEnter thr number of points to be enterd\n";
   	cin>>m;
   	
   	double x[m], y[m], temp, t;
   	
-  	cout<<"\nEnter the value of x:\n";
+  	cout<<"\nEnter the value of x(at least 4 distinct values):\n";
   	 for (i = 0; i < m; i++ )
   	    {
   	    	cin>>x[i];
@@ -59,27 +59,41 @@ int main ()
            
          n = n + 1;
 		 
-		 //do pivoting
-		 
-		  for (i = 0; i < n; i++) {
-        for (k = i+1; k < n; k++) {
-            if (fabs(a[i][i]) < fabs(a[k][i])) {
-                for (j = 0; j < n+1; j++) {
-                    double temp = a[i][j];
-                    a[i][j] = a[k][j];
-                    a[k][j] = temp;
-                }
+		
+    // Partial Pivoting and Forward Elimination
+    for (i = 0; i < n; i++)
+    {
+        pivot_row = i;
+
+        for (k = i + 1; k < n; k++)
+        {
+            if (fabs(a[k][i]) > fabs(a[pivot_row][i]))
+                pivot_row = k;
+        }
+
+        // Row Interchange
+        if (pivot_row != i)   // it works when new pivot row k is found (if pivot row i then it not works)
+        {
+            for (j = 0; j <= n; j++)
+            {
+                double temp = a[i][j];
+                a[i][j] = a[pivot_row][j];
+                a[pivot_row][j] = temp;
             }
         }
-    }
-	
-	// Elementary operation
-	
-	for (i = 0; i < n-1; i++) {
-        for (j = i+1; j < n; j++) {
-            double t = a[j][i] / a[i][i];
-            for (k = 0; k < n+1; k++)
-                a[j][k] = a[j][k] - t*a[i][k];
+
+        // Forward Elimination
+        if (fabs(a[i][i]) >= 1e-12)
+        {
+            for (k = i + 1; k < n; k++)
+            {
+                double r = a[k][i] / a[i][i];
+
+                for (j = i; j <= n; j++)
+                {
+                    a[k][j] = a[k][j] - r * a[i][j];
+                }
+            }
         }
     }
 	

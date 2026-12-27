@@ -1,3 +1,6 @@
+/*Program Title:
+ Newton's Divided Difference Interpolation
+*/
 #include <iostream>
 #include <iomanip>
 #include <cmath>
@@ -54,6 +57,10 @@ int main()
 	 
 	 cout<<"\nEnter the value of x at which the value of y to be calculate\n";
 	 cin>>xn;
+	 if (xn >= x[0] && xn <= x[n - 1])
+        cout << "\nThis is an INTERPOLATION point.";
+    else
+        cout << "\nThis is an EXTRAPOLATION point.";
 	 
 	 sum = y[0][0];
 	 
@@ -69,7 +76,7 @@ int main()
 	  cout<<"\nIf want then enter 1, otherwise enter 0\n";
 	  cin>>m;
 	  
-	  if(m == 1)
+	 if(m == 1)
 	  {
 	  
 	  	double exact, error ;
@@ -77,9 +84,15 @@ int main()
 	cout << "\nEnter the exact value : \n";
     cin >> exact;
 
+   if(exact != 0)
+   {
     error = fabs((exact - sum) / exact) * 100;
-
     cout << "\nPercentage Error = " << error << "%" << endl;
+    }
+   else
+    {
+    cout << "\nExact value is zero. Cannot calculate the percentage error.";
+  }
     }
 	  	return 0;
 	  }

@@ -1,4 +1,5 @@
-/*Program Title:
+/*
+Program Title:
  Interpolation using Newton’s Forward Difference Formula
 */
 #include <iostream>

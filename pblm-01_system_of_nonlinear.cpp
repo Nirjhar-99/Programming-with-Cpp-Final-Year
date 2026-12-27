@@ -11,7 +11,7 @@ int main ()
 	cout.setf(ios::fixed);
 	
 	int p;
-	double x=0, x0, x1, y=0, y0, y1, f, g, fx, fy, gx, gy, d, h, k, ep, z1, z2;
+	double x=0, x0, x1, y=0, y0, y1, f, g, fx, fy, gx, gy, d, h, k, tol, z1, z2;
 	
     m:cout<<" \n Enter the value of x= ";
 	cin>>x0;
@@ -20,7 +20,7 @@ int main ()
 	cin>>y0;
 	
 	cout << "\nEnter the desired accuracy = ";
-	cin>>ep;
+	cin>>tol;
 	
 	do
 	{	

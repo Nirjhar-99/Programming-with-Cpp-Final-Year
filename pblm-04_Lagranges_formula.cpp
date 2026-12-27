@@ -1,3 +1,7 @@
+/*
+ Program Title:
+ Lagrange Interpolation and Extrapolation
+*/
 #include <iostream>
 #include <iomanip>
 #include <cmath>
@@ -29,17 +33,21 @@ int main()
 	
 	cout<<"\nEnter the value of x at which the value of y to be calculate\n";
 	cin>>xn;
+
+	if (xn >= x[0] && xn <= x[n - 1])
+        cout << "\nThis is an INTERPOLATION point.\n";
+    else
+        cout << "\nThis is an EXTRAPOLATION point.\n";
 	
 	for (j = 0; j < n; j++)
 	{
 		temp = 1.0;
 		for(i = 0; i < n; i++)
 		{
-			if(i == j)
-			 continue;    // Skip the current iteration and proceed to the next iteration
-			
-			else
-			temp = temp * (xn - x[i]) / (x[j] - x[i]); 
+			if(i != j)
+			{
+			temp = temp * (xn - x[i]) / (x[j] - x[i]);
+			}	
 		}
 		  sum = sum + temp * y[j]; 
 	   }   
@@ -58,9 +66,15 @@ int main()
 	cout << "\nEnter the exact value : \n";
     cin >> exact;
 
+   if(exact != 0)
+   {
     error = fabs((exact - sum) / exact) * 100;
-
     cout << "\nPercentage Error = " << error << "%" << endl;
+   }
+    else
+   {
+    cout << "\nExact value is zero. Cannot calculate the percentage error.";
+   }
     }
 	  	return 0;
 	  }

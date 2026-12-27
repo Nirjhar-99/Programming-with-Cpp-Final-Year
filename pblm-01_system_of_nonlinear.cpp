@@ -58,7 +58,7 @@ int main ()
 		
 	  	}		 	
 			
-	} while (fabs(x-x0) > ep || fabs(y-y0) > ep);
+	} while (fabs(h) > ep || fabs(k) > ep);
 	
 	cout<<" \n Root of the system : x = "<<x0<<" and y = "<<y0<<"";
 	

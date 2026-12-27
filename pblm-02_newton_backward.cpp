@@ -1,3 +1,7 @@
+/*
+ Program Title:
+ Interpolation using Newton’s Backward Difference Formula
+*/
 #include <iostream>
 #include <iomanip>
 #include <cmath>
@@ -82,13 +86,15 @@ int main()
 	cout << "\nEnter the exact value : \n";
     cin >> exact;
 
-    error = fabs((exact - sum) / exact) * 100;
-
-    cout << "\nPercentage Error = " << error << "%" << endl;
-    }
+        if(exact != 0)
+      {
+       error = fabs((exact - sum) / exact) * 100;
+       cout << "\nPercentage Error = " << error << "%" << endl;
+      }
+       else
+          {
+      cout << "\nExact value is zero. Cannot calculate the percentage error.";
+        }
+       }
 	  	return 0;
-	  }
-	
-	
-	
-	
+}

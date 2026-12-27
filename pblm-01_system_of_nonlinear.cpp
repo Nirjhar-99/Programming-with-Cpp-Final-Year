@@ -1,4 +1,5 @@
-/*Program to solve a system of nonlinear equations(two variables only)
+/*Program Title:
+Solve a system of nonlinear equations(two variables only)
 with example using the Newton - Raphson method.*/
 # include <iostream>
 # include <iomanip>

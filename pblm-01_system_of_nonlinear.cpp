@@ -1,7 +1,8 @@
+/*Program to solve a system of nonlinear equations(two variables only)
+with example using the Newton - Raphson method.*/
 # include <iostream>
 # include <iomanip>
 # include <cmath>
-
 using namespace std;
 
 int main ()
@@ -36,12 +37,12 @@ int main ()
 	   gy = 2*y;
 	   
 	   d = fx*gy - gx*fy;
-	   
-	  
+	    
 	 if(fabs(d) < 1e-12)
 	  {
-	  cout << "\nJacobian determinant is zero or too small.";
-      cout << "\nNewton-Raphson method cannot continue with this iteration.";
+	 cout << "\nJacobian determinant is zero or too small.";
+     cout << "\nNewton-Raphson method cannot proceed with the given initial values.";
+	 cout << "\nPlease try again with another initial value.";  
 	  	goto m;
 		} 
 			
@@ -70,13 +71,12 @@ int main ()
 	cout<<" \n f = "<<z1<<"";
 	cout<<" \n g = "<<z2<<"";
 
-   /* cout<<"\nDo you want to calculate the percentage error?\n";
+    cout<<"\nDo you want to calculate the percentage error?\n";
 	cout<<"\nIf want then enter 1, otherwise enter 0\n";
 	cin>>p;
 	  
 	  if(p == 1)
 	  {
-	  
 	  	double exact_x, exact_y ,error_x, error_y ;
 	
 	cout << "\nEnter the exact value of x : \n";
@@ -84,15 +84,20 @@ int main ()
     
     cout << "\nEnter the exact value of y : \n";
     cin >> exact_y;
-    
+		  
+    	if(exact_x!=0 && exact_y!=0){
+			
     error_x = fabs((exact_x - x0) / exact_x) * 100;
     error_y = fabs((exact_y - y0) / exact_y) * 100;
 
     cout << "\nPercentage Error of x = " << error_x << "%" << endl;
     cout << "\nPercentage Error of y = " << error_y << "%" << endl;
-    } ?*/
-    	
-  return 0;	
-   	
+     }
+	 else
+        {
+            cout << "\nExact value is zero. Percentage error cannot be calculated.";
+        }
+	} 	
+  return 0;	   	
 }
 

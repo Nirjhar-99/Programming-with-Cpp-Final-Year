@@ -1,3 +1,8 @@
+/*
+ Program Title:
+ Solve a system of 𝑛 linear equations by using Gauss’s
+ Elimination method.
+*/
 #include <iostream>
 #include <iomanip>
 #include <cmath>

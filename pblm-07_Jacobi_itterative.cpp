@@ -1,3 +1,7 @@
+/*Program Title:
+ Solution of System of Linear Equations using
+ Jacobi Iterative Method
+*/
 # include <iostream>
 # include <cmath>
 # include <iomanip>
@@ -16,7 +20,7 @@ using namespace std;
  	double x[n];
  	double x1[n];
  	
- 	double eps, temp;
+ 	double tol, temp;
  	
  	cout<<"\nEnter the elements of the augmented matrix in row wise\n";
  	 
@@ -28,20 +32,6 @@ using namespace std;
  	     		cin>>a[i][j];
 			  }
 		  }
-		  
-	
-	cout<<"\nThe matrix you have entered is \n";
-	
-	  for (i = 0; i < n; i++)
-	  {
-	  	for (j = 0;j <= n; j++)
-	  	{
-	  		cout<<a[i][j]<<setw(10);
-	  		
-		  }
-		    cout<<"\n";
-			  } 
-			  
 		// Let's pivotize the matrix
 
 for (i = 0; i < n; i++)
@@ -95,7 +85,7 @@ for(i = 0; i < n; i++)
     }
 }
 
-if(!check)
+if(!check)  //not cheak means there is no diagonally dominance
 {
     cout << "\nWarning: Matrix is not strictly diagonally dominant.\n";
     cout << "Jacobi method may not converge.\n";
@@ -106,7 +96,7 @@ if(!check)
 	   cin>>x[i];
 	   
 	cout<<"\nEnter the accuracy up to which you want the solution\n";
-	cin>>eps;
+	cin>>tol;
 	   		   	  
 	  do
 {
@@ -177,5 +167,3 @@ else
  		return 0;
  	
  }
-
-

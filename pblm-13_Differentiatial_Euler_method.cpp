@@ -64,11 +64,14 @@ int main()
 
     cout << "Enter exact value for y(" << x_error << ") : ";
     cin >> exact;
-
+           if(exact != 0){
     error = fabs((exact - y[i]) / exact) * 100.0;
 
     cout << "\nPercentage Error = " << error << " %" << endl;
+		   }
+  else{
+	  cout<<"\nPercentage error cam not be calculated\n";   
   }
+	   
 	  	return 0;
 	  }
-	

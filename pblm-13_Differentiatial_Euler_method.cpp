@@ -28,7 +28,7 @@ int main()
 	cout<<"\nEnter the step size (h):\n";
 	cin>>h;
 	
-	n = (xn-x0) / h;
+	n = round((xn-x0) / h);
 	
 	double x[n+1],  y[n+1];
 	 

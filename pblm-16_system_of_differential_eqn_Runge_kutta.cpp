@@ -31,13 +31,13 @@ int main()
 	cout<<"\nEnter the initial value of z  correxponding to x:\n";
 	cin>>z0;
 	
-	cout<<"\nEnter the value of x up to you want to find the value of y & z :\n";
+	cout<<"\nEnter the final value of x\n";
 	cin>>xn;
 	
-	cout<<"\nEnter the range of the interval :\n";
+	cout<<"\nEnter the step size(h)\n";
 	cin>>h;
 	
-	n = round(xn-x0) / h;
+	n = round((xn-x0) / h);
 	
 	double x[n+1], y[n+1], z[n+1], k1, k2, k3, k4, m1, m2, m3, m4;
 	 

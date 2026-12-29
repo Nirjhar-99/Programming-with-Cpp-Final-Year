@@ -60,7 +60,7 @@ int main()
     cout << "\nEnter the value of x where you want to calculate error: ";
     cin >> x_error;
 
-    i = round((x_error - x0) / h);
+    i = round((x_error - x0) / h); //identify the position of the value at which I want to find error
 
     cout << "Enter exact value for y(" << x_error << ") : ";
     cin >> exact;

@@ -39,17 +39,17 @@ int main()
    
    // we want to print the table but not mandetory
  	 
- cout << "\n---------------------------------\n";
- cout << setw(10) << "x" << setw(20) << "y=f(x)" << endl;
-  cout << "---------------------------------\n";
-
- for(i = 0; i <= n; i++)
-  {
-    cout << setw(10) << x[i]
-         << setw(20) << y[i] << endl;
-  }
-
- cout << "---------------------------------\n";	
+  cout<<"\n-----------------------\n";
+    cout<<"|x"<<setw(10)<<"|"<<setw(10)<<"y=f(x)"<<"|";
+    cout<<"\n-----------------------\n";
+    
+       for(i=0;i<n+1;i++){
+       	x[i]=a+i*h;
+       	y[i]=f(x[i]);
+       	cout<<"|"<<x[i]<<setw(5)<<"|"<<setw(10)<<y[i]<<"|";
+       	cout<<"\n";
+	   }
+	 cout<<"-----------------------\n";  
  
  // calculation of the integral
  

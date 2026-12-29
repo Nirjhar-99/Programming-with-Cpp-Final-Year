@@ -30,7 +30,7 @@ int main()
 	cout<<"\nEnter the range of the interval :\n";
 	cin>>h;
 	
-	n = (xn-x0) / h;
+		n = round((xn-x0) / h);
 	
 	double x[n+1], y[n+1], k1, k2, k3, k4;
 	 

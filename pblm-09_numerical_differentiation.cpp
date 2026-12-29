@@ -25,7 +25,6 @@ int main()
     {
         cin >> y[i][0];
     }
-
     // Calculate divided differences
     for ( j = 1; j < n; j++)
     {
@@ -58,140 +57,120 @@ int main()
         }
         cout << "\n";
     }
-
-    // Input the value of x
-    double xn;
+    double xn,temp;
 
     cout << "\nEnter the value of x at which y is to be calculated: ";
     cin >> xn;
 
-    double first_derivative;
-    double second_derivative;
-    double third_derivative;
-    // --------------------------------------------------
+    double first_derivative,second_derivative,third_derivative;
     // Calculate function value
-    // --------------------------------------------------
-    double sum = y[0][0];
-    double temp = 1.0;
-
+       sum = y[0][0];
+	    temp=1;
+	
     for (j = 1; j < n; j++)
     {
-        temp *= (xn - x[j - 1]);
-        sum += temp * y[0][j];
-    }
-    // --------------------------------------------------
+        temp = temp* (xn - x[j - 1]);
+        sum = sum + temp * y[0][j];
+    
     // Calculate first derivative
-    // --------------------------------------------------
-    first_derivative = 0.0;
 
-    if (n >= 2)
-    {
-        first_derivative = y[0][1];
-    }
+   if(n >= 2)
+    first_derivative = y[0][1];
+   else
+    first_derivative = 0.0;		
 
-    for ( k = 2; k < n; k++)
-    {
-        temp = y[0][k];
-        double product_sum = 0.0;
+for(k = 2; k < n; k++){
 
-        for ( j = 0; j < k; j++)
-        {
-            double product = 1.0;
+    double product_sum = 0.0;
 
-            for (i = 0; i < k; i++)
-            {
-                if (i != j)
-                {
-                    product *= (xn - x[i]);
-                }
+    for(j = 0; j < k; j++){
+
+        temp = 1.0;
+
+        for(i = 0; i < k; i++){
+            if(i != j){
+                temp *= (xn - x[i]);
             }
-
-            product_sum += product;
         }
-        first_derivative += temp * product_sum;
+
+        product_sum = product_sum + temp;
     }
-    // --------------------------------------------------
+
+    first_derivative = first_derivative + y[0][k] * product_sum;
+}
     // Calculate second derivative
-    // --------------------------------------------------
+
+   if(n >= 3)
+    second_derivative = 2 * y[0][2];
+else
     second_derivative = 0.0;
+		
+for(k = 3; k < n; k++){
 
-    if (n >= 3)
-    {
-        second_derivative = 2 * y[0][2];
-    }
+    double product_sum = 0.0;
 
-    for (k = 3; k < n; k++)
-    {
-        temp = y[0][k];
-        double product_sum = 0.0;
+    for(j = 0; j < k; j++){
 
-        for ( j = 0; j < k; j++)
-        {
-            for ( m = 0; m < k; m++)
-            {
-                if (m != j)
-                {
-                    double product = 1.0;
+        for(m = 0; m < k; m++){
 
-                    for ( i = 0; i < k; i++)
-                    {
-                        if (i != j && i != m)
-                        {
-                            product *= (xn - x[i]);
-                        }
+            if(m != j){
+
+                temp = 1.0;
+
+                for(i = 0; i < k; i++){
+
+                    if(i != j && i != m){
+                        temp = temp * (xn - x[i]);
                     }
-                    product_sum += product;
                 }
+
+                product_sum =  product_sum + temp;
             }
         }
-        second_derivative += temp * product_sum;
     }
-    // --------------------------------------------------
+
+    second_derivative = second_derivative + y[0][k] * product_sum;
+}
     // Calculate third derivative
-    // --------------------------------------------------
+
+  if(n >= 4)
+    third_derivative = 6 * y[0][3];
+else
     third_derivative = 0.0;
+		
+for(k = 4; k < n; k++){
 
-    if (n >= 4)
-    {
-        third_derivative = 6 * y[0][3];
-    }
+    double product_sum = 0.0;
 
-    for (k = 4; k < n; k++)
-    {
-        temp = y[0][k];
-        double product_sum = 0.0;
+    for(j = 0; j < k; j++){
 
-        for ( j = 0; j < k; j++)
-        {
-            for ( m = 0; m < k; m++)
-            {
-                if (m != j)
-                {
-                    for ( l = 0; l < k; l++)
-                    {
-                        if (l != j && l != m)
-                        {
-                            double product = 1.0;
+        for(m = 0; m < k; m++){
 
-                            for ( i = 0; i < k; i++)
-                            {
-                                if (i != j && i != m && i != l)
-                                {
-                                    product *= (xn - x[i]);
-                                }
+            if(m != j){
+
+                for(l = 0; l < k; l++){
+
+                    if(l != j && l != m){
+
+                        temp = 1.0;
+
+                        for(i = 0; i < k; i++){
+
+                            if(i != j && i != m && i != l){
+                                temp = temp* (xn - x[i]);
                             }
-
-                            product_sum += product;
                         }
+
+                        product_sum =  product_sum + temp;
                     }
                 }
             }
         }
-        third_derivative += temp * product_sum;
     }
-    // --------------------------------------------------
-    // Display results
-    // --------------------------------------------------
+
+    third_derivative = third_derivative + y[0][k] * product_sum;
+}
+    // Display result
     cout << "\nThe value of y at x = " << xn
          << " is " << sum << endl;
 

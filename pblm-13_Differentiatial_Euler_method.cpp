@@ -22,10 +22,10 @@ int main()
 	cout<<"\nEnter the initial value of y :\n";
 	cin>>y0;
 	
-	cout<<"\nEnter the value of x up to you want to find the value of y :\n";
+	cout<<"\nEnter the final value of x:\n";
 	cin>>xn;
 	
-	cout<<"\nEnter the range of the interval :\n";
+	cout<<"\nEnter the step size (h):\n";
 	cin>>h;
 	
 	n = (xn-x0) / h;

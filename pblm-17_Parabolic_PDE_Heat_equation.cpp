@@ -68,9 +68,9 @@ double u_x_0(double x)
 	 
 	// row wise calculated 2nd to last row
 	
-   for ( i = 0; i<= n-1; i++)
+   for ( i = 0; i<= n-1; i++) // in formula there are i+1.so we take i<=n-1
    {
-   	for (j = 1; j <= m-1; j++)
+   	for (j = 1; j <= m-1; j++) // we ignore boundary part
    	{
    		u[i+1][j] = alpha * (u[i][j-1] + u[i][j+1]) + (1-2 * alpha) * u[i][j];
 	} 

@@ -33,10 +33,10 @@ int main ()
 	
 	double a[n+1][n+2], X[n+1] = {0};
 	 
-	  for (i = 0; i <= n; i++)
+	  for (i = 0; i < n+1; i++)
 	  {
 	  	//calculate different element of the augmente matrix in a row
-	     for (j = 0; j <= n; j++)
+	     for (j = 0; j < n+1; j++)
 	     
 	       {
 	    	a[i][j] = 0;

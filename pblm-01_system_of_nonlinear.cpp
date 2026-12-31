@@ -41,7 +41,7 @@ int main ()
 	   
 	   d = fx*gy - gx*fy;
 	    
-	 if(fabs(d) < 1e-12)
+	 if(fabs(d) <= 1e-12)
 	  {
 	 cout << "\nJacobian determinant is zero or too small.";
      cout << "\nNewton-Raphson method cannot proceed with the given initial values.";
@@ -88,19 +88,20 @@ int main ()
     cout << "\nEnter the exact value of y : \n";
     cin >> exact_y;
 		  
-    	if(exact_x!=0 && exact_y!=0){
-			
-    error_x = fabs((exact_x - x0) / exact_x) * 100;
-    error_y = fabs((exact_y - y0) / exact_y) * 100;
-
-    cout << "\nPercentage Error of x = " << error_x << "%" << endl;
-    cout << "\nPercentage Error of y = " << error_y << "%" << endl;
-     }
+	if(exact_x!=0){
+	 		error_x=fabs((exact_x-x0)/exact_x)*100;
+	 		cout<<"\nPercentage error of x is="<<error_x<<"%";
+		 }
 	 else
-        {
-            cout << "\nExact value is zero. Percentage error cannot be calculated.";
-        }
-	} 	
+		 cout<<"\nPercentage error of x cannot be calculated.\n";
+		 
+	if(exact_y!=0){
+	 		error_y=fabs((exact_y-y0)/exact_y)*100;
+	 		cout<<"\nPercentage error of y is="<<error_y<<"%";
+		 }
+	 else
+		 cout<<"\nPercentage error of y cannot be calculated.\n"; 
+	 }
   return 0;	   	
 }
 

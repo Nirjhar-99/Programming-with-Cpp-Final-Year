@@ -52,7 +52,7 @@ int main()
         }
 
         // Forward Elimination
-        if (fabs(a[i][i]) >= 1e-12)
+        if (fabs(a[i][i]) > 1e-12)
         {
             for (k = i + 1; k < n; k++)
             {
@@ -67,7 +67,7 @@ int main()
     }
 
     // Checking for inconsistent and dependent systems
-    int flag = 0;
+    int flag = 0,rank=0;
 
     for (i = 0; i < n; i++)
     {
@@ -75,28 +75,28 @@ int main()
 
         for (j = 0; j < n; j++)
         {
-            if (fabs(a[i][j]) >= 1e-12)
+            if (fabs(a[i][j]) > 1e-12)
             {
                 zeroRow = false;
                 break;
             }
         }
 
-        if (zeroRow)
+        if (!zeroRow)
+         rank++;
+          else
         {
-            if (fabs(a[i][n]) >= 1e-12)
-            {
-                cout << "\nThe system is inconsistent (No solution).\n";
-                return 0;
-            }
-            else
-            {
-                flag = 1;
-            }
+            if (fabs(a[i][n]) > 1e-12)
+              flag=1;
         }
+     }
+ 
+       if(flag==1){
+           cout << "\nThe system is inconsistent (No solution).\n";
+            return 0;
     }
 
-    if (flag == 1)
+    if (rank<n)
     {
         cout << "\nThe system has infinitely many solutions.\n";
         return 0;

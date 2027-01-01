@@ -58,7 +58,7 @@ for (i = 0; i < n; i++)
     
 for (i = 0; i < n; i++)
 {
-    if (fabs(a[i][i]) < 1e-12)
+    if (fabs(a[i][i]) <= 1e-12)
     {
         cout << "\nError: Zero diagonal element found.\n";
         cout << "Jacobi method cannot be applied directly.\n";
@@ -66,7 +66,7 @@ for (i = 0; i < n; i++)
     }
 }
     
-    bool check = true;
+    bool dominant = true;
 
 for(i = 0; i < n; i++)
 {
@@ -80,12 +80,12 @@ for(i = 0; i < n; i++)
 
     if(fabs(a[i][i]) <=  sum)
     {
-        check = false;
+        dominant = false;
         break;
     }
 }
 
-if(!check)  //not cheak means there is no diagonally dominance
+if(!dominant)  //not cheak means there is no diagonally dominance
 {
     cout << "\nWarning: Matrix is not strictly diagonally dominant.\n";
     cout << "Jacobi method may not converge.\n";
@@ -117,18 +117,19 @@ if(!check)  //not cheak means there is no diagonally dominance
 
         x[i] = x[i] / a[i][i];
 
-        if(fabs(x[i] - x1[i]) <= eps)
+        if(fabs(x[i] - x1[i]) <= tol)
             flag++;
     }
     count++;
 
   }while(flag < n && count < maxIter);
  	
-     if(flag == n)
- {
+    if(flag == n)
+{
     cout << "\nThe solution is as follows\n";
+
     for(i = 0; i < n; i++)
-        cout << "x" << i << " = " << x[i] << endl;
+        cout << "x" << i+1 << " = " << x[i] << endl;
 
     int m;
 
@@ -144,7 +145,7 @@ if(!check)  //not cheak means there is no diagonally dominance
 
         for(i = 0; i < n; i++)
         {
-            cout << "Exact value of x" << i << " = ";
+            cout << "Exact value of x" << i+1 << " = ";
             cin >> exact[i];
         }
 
@@ -152,10 +153,18 @@ if(!check)  //not cheak means there is no diagonally dominance
 
         for(i = 0; i < n; i++)
         {
-            error = fabs((exact[i] - x[i]) / exact[i]) * 100;
+            if(exact[i] != 0)
+            {
+                error = fabs((exact[i] - x[i]) / exact[i]) * 100;
 
-            cout << "Percentage Error of x" << i
-                 << " = " << error << "%" << endl;
+                cout << "Percentage Error of x" << i+1
+                     << " = " << error << "%" << endl;
+            }
+            else
+            {
+                cout << "Percentage Error of x" << i+1
+                     << " = Cannot be calculated\n";
+            }
         }
     }
 }
@@ -163,7 +172,6 @@ else
 {
     cout << "\nThe method does not converge "
          << "(Maximum iteration reached).\n";
-}       
- 		return 0;
- 	
- }
+}
+
+return 0;
